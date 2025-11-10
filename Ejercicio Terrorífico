@@ -1,0 +1,70 @@
+import random
+
+# Diccionario de monstruos con su nivel de dificultad
+monstruos = {
+    'vampiro': 3,
+    'momia': 2,
+    'bruja': 4,
+    'esqueleto': 1,
+    'fantasma': 5
+}
+
+# Lista de objetos disponibles
+objetos = ['estaca', 'poción mágica', 'hechizo']
+
+def seleccionar_monstruo():
+    """Selecciona un monstruo al azar."""
+    monstruo = random.choice(list(monstruos.keys()))
+    dificultad = monstruos[monstruo]
+    return monstruo, dificultad
+
+def calcular_probabilidad(dificultad, objeto):
+    """Calcula la probabilidad de captura según dificultad y objeto."""
+    # Cada objeto puede dar una ligera ventaja o desventaja
+    bonificaciones = {
+        'estaca': 0.1,
+        'poción mágica': 0.2,
+        'hechizo': 0.15
+    }
+    base = 1 / (dificultad + 1)
+    return base + bonificaciones.get(objeto, 0)
+
+def intentar_captura(monstruo, dificultad):
+    """Permite al jugador intentar capturar al monstruo."""
+    intentos = 3
+    while intentos > 0:
+        print(f"\nTienes {intentos} intento(s) restantes.")
+        print(f"Elige un objeto para intentar capturar al {monstruo}: {', '.join(objetos)}")
+        objeto = input("Escribe el nombre del objeto: ").strip().lower()
+
+        if objeto not in objetos:
+            print("Objeto no válido. Intenta de nuevo.")
+            continue
+
+        prob_exito = calcular_probabilidad(dificultad, objeto)
+        exito = random.random() < prob_exito
+
+        if exito:
+            print(f"🎉 ¡Has capturado al {monstruo} con un/a {objeto}!")
+            return True
+        else:
+            print(f"💀 Fallaste al intentar capturar al {monstruo} con un/a {objeto}.")
+            intentos -= 1
+
+    print(f"😈 El {monstruo} ha escapado...")
+    return False
+
+def juego():
+    print("👻 ¡Bienvenido a la caza de monstruos de Halloween! 🎃")
+    monstruo, dificultad = seleccionar_monstruo()
+    print(f"\nUn {monstruo} ha aparecido con dificultad {dificultad}.")
+    capturado = intentar_captura(monstruo, dificultad)
+
+    if capturado:
+        print("¡Felicidades, cazador de monstruos! 🕸️")
+    else:
+        print("El monstruo se ha ido... vuelve a intentarlo la próxima vez.")
+
+# Ejecutar el juego
+if __name__ == "__main__":
+    juego()
